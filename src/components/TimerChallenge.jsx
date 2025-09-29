@@ -17,6 +17,10 @@ export default function TimerChallenge({ title, targetTime }) {
         dialog.current.open();
     }
 
+    function handelReset(){
+     setTimeRemaining(targetTime * 1000); // إعادة تعيين الوقت
+    }
+
     function handleStart() {
         setTimeExpired(false); // reset
         timer.current = setInterval(() => {
@@ -35,7 +39,9 @@ export default function TimerChallenge({ title, targetTime }) {
             <ResultModal
                 ref={dialog}
                 targetTime={targetTime}
-                result={timeExpired ? "lost" : "won"}
+                remainingTime={timeRemaining}
+                onReset={handelReset}
+                userLost={timeExpired}
             />
 
             <section className="challenge">
